@@ -73,9 +73,9 @@ def show_group_comparison(df, group, status="Both"):
         barmode="stack", title=f"Hormone Status by {group}",
         category_orders={"Hormone Status": STATUSES}, range_y=[0, 100],
     )
-    st.plotly_chart(figure, use_container_width=True)
+    st.plotly_chart(figure, width="stretch")
     if st.checkbox("Show comparison counts and percentages"):
-        st.dataframe(summary, use_container_width=True)
+        st.dataframe(summary, width="stretch")
         st.caption(
             "The table includes both hormone statuses for the selected ages. "
             "The status dropdown controls which bars appear in the chart."
@@ -144,7 +144,7 @@ def main():
         chart_data, x="Hormone Status", y="Patients", text="Patients",
         title="Hormone Status", category_orders={"Hormone Status": STATUSES},
     )
-    st.plotly_chart(figure, use_container_width=True)
+    st.plotly_chart(figure, width="stretch")
     st.write("Hormone status is positive if ER or PR is positive, and negative if both are negative.")
 
     st.subheader("Compare Hormone Status")
